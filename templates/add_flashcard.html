@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Flashcard{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 600px;">
+    <div class="card-body p-4">
+        <h2>Add Flashcard</h2>
+        <p class="text-muted">Deck: {{ deck.title }}</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Question</label>
+                <textarea name="question" class="form-control" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Answer</label>
+                <textarea name="answer" class="form-control" required></textarea>
+            </div>
+
+            <button class="btn btn-primary">Add Flashcard</button>
+        </form>
+
+        <a href="{% url 'deck_list' %}" class="btn btn-outline-secondary mt-3">
+            Return to Decks
+        </a>
+    </div>
+</div>
+{% endblock %}

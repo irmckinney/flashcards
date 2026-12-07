@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Studying {{ deck.title }}{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{% url 'deck_list' %}" class="text-decoration-none">
+        &larr; Back to decks
+    </a>
+    <h1 class="mt-3">{{ deck.title }}</h1>
+</div>
+
+{% if card %}
+<div class="card shadow-sm mx-auto" style="max-width: 650px;">
+    <div class="card-body p-5 text-center">
+
+        <p class="text-muted">
+            Card {{ index|add:1 }} of {{ total }}
+        </p>
+
+        <h3 class="mb-5">{{ card.question }}</h3>
+
+        <div id="answer" class="alert alert-info d-none">
+            <strong>Answer:</strong>
+            <p class="mb-0 mt-2">{{ card.answer }}</p>
+        </div>
+
+        <button class="btn btn-outline-primary mb-4"
+                onclick="document.getElementById('answer').classList.toggle('d-none')">
+            Reveal Answer
+        </button>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <button name="status" value="known"
+                        class="btn btn-success">
+                    I Know This!
+                </button>
+
+                <button name="status" value="learning"
+                        class="btn btn-warning">
+                    Still Learning
+                </button>
+            </div>
+        </form>
+
+        {% if progress %}
+        <p class="text-muted mt-4 small">
+            Reviews: {{ progress.review_count }}
+            | {% if progress.is_known %}Known{% else %}Still learning{% endif %}
+        </p>
+        {% endif %}
+
+        <div class="d-flex justify-content-between mt-4">
+            {% if index > 0 %}
+                <a class="btn btn-outline-secondary"
+                   href="?card={{ previous }}">Previous</a>
+            {% else %}
+                <span></span>
+            {% endif %}
+
+            {% if next < total %}
+                <a class="btn btn-outline-secondary"
+                   href="?card={{ next }}">Next</a>
+            {% else %}
+                <a class="btn btn-primary"
+                   href="{% url 'deck_list' %}">Finish Deck</a>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    This deck doesn't have any flashcards yet.
+</div>
+{% endif %}
+{% endblock %}

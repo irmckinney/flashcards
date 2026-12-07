@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}My Progress{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">My Study Progress</h1>
+
+{% if records %}
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead class="table-primary">
+                <tr>
+                    <th>Deck</th>
+                    <th>Question</th>
+                    <th>Reviews</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.flashcard.deck.title }}</td>
+                    <td>{{ record.flashcard.question|truncatewords:10 }}</td>
+                    <td>{{ record.review_count }}</td>
+                    <td>
+                        {% if record.is_known %}
+                            <span class="badge bg-success">Known</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Learning</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    You haven't studied any flashcards yet.
+</div>
+{% endif %}
+{% endblock %}

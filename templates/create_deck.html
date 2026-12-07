@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Deck{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 600px;">
+    <div class="card-body p-4">
+        <h2>Create a New Deck</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Deck Title</label>
+                <input type="text" name="title" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control"></textarea>
+            </div>
+
+            <button class="btn btn-primary">Create Deck</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Decks | Flashcard Generator{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Available Decks</h1>
+
+    {% if user.is_authenticated %}
+    <a href="{% url 'create_deck' %}" class="btn btn-primary">
+        + Create New Deck
+    </a>
+    {% endif %}
+</div>
+
+<div class="row g-4">
+
+    {% for deck in decks %}
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <h5 class="card-title">{{ deck.title }}</h5>
+
+                <p class="card-text text-muted">
+                    {{ deck.description|default:"No description available." }}
+                </p>
+
+                <p class="small text-muted">
+                    {{ deck.flashcards.count }} flashcards
+                </p>
+
+                <p class="small text-muted">
+                    Created by: {{ deck.owner.username }}
+                </p>
+
+                {% if user.is_authenticated %}
+                    {% if deck.flashcards.exists %}
+                    <a href="{% url 'study_deck' deck.id %}"
+                       class="btn btn-primary">
+                        Study Deck
+                    </a>
+                    {% else %}
+                    <button class="btn btn-secondary" disabled>
+                        No Flashcards Yet
+                    </button>
+                    {% endif %}
+
+                    {% if deck.owner == user %}
+                    <a href="{% url 'add_flashcard' deck.id %}"
+                       class="btn btn-outline-primary mt-2">
+                        Add Flashcards
+                    </a>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'login' %}"
+                       class="btn btn-primary">
+                        Log In to Study
+                    </a>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+    {% empty %}
+
+    <div class="col-12">
+        <div class="alert alert-info">
+            No decks are available yet. Create one to get started!
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
